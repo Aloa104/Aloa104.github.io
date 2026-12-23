@@ -334,7 +334,7 @@ function splitWords(el){const nodes=[...el.childNodes];el.textContent='';let i=0
 
 /* TV: satu video penjelasan (video.mp4 di folder yang sama) */
 const tvEl=$('tv'),tvv=$('tvv');let tvSrc=false;
-function tvLoad(){if(tvSrc)return;tvSrc=true;tvv.preload='metadata';tvv.src='video.mp4#t=0.1'}
+function tvLoad(){if(tvSrc)return;tvSrc=true;tvv.preload='metadata';tvv.poster='video.jpg';tvv.src='video.mp4'}
 tvv.addEventListener('loadedmetadata',()=>tvEl.classList.remove('nov'));
 tvv.addEventListener('error',()=>tvEl.classList.add('nov'));
 function tvToggle(){if(tvEl.classList.contains('nov'))return;if(tvv.paused){stopAuto();tvv.play().catch(()=>{})}else tvv.pause()}
